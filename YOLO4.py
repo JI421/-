@@ -470,18 +470,14 @@ with col1:
 
 
     ctx = webrtc_streamer(
-        key="gesture-camera",
-        video_processor_factory=(
-            GestureProcessor
-        ),
-        media_stream_constraints={
-            "video": True,
-            "audio": False
-        },
-        async_processing=True,
-        desired_playing_state=(
-            not st.session_state.auto_stop
-        )
+    key="gesture-camera",
+    video_processor_factory=GestureProcessor,
+    media_stream_constraints={
+        "video": True,
+        "audio": False
+    },
+    async_processing=True
+)
     )
 
 
