@@ -24,9 +24,6 @@ st_autorefresh(
 if "auto_stop" not in st.session_state:
     st.session_state.auto_stop = False
 
-if "reset_camera" not in st.session_state:
-    st.session_state.reset_camera = False
-
 
 st.title("🎥 手勢控制 GIF 錄影系統")
 
@@ -436,17 +433,6 @@ class GestureProcessor(VideoProcessorBase):
         self.running = False
 
 
-def reset_app():
-
-    st.session_state.auto_stop = False
-
-    st.session_state.reset_camera = True
-
-
-if st.session_state.reset_camera:
-
-    st.session_state.reset_camera = False
-
 
 col1, col2 = st.columns(
     [2, 1]
@@ -584,13 +570,6 @@ with col2:
                     ),
                     mime="image/gif",
                     type="primary",
-                    use_container_width=True
-                )
-
-
-                st.button(
-                    "🔄 重新開始",
-                    on_click=reset_app,
                     use_container_width=True
                 )
 
