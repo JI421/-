@@ -75,36 +75,34 @@ except Exception as e:
 class GestureProcessor(VideoProcessorBase):
 
     def __init__(self):
-
         self.lock = threading.Lock()
-
         self.state = "WAITING"
-
         self.timer_start = 0
-
         self.latest_frame = None
-
         self.last_boxes = []
-
         self.output_frames = []
-
         self.gif_data = None
-
         self.running = True
-
         self.frame_count = 0
-
         self.last_record_time = 0
-
         self.fps = 8
 
         self.detection_thread = threading.Thread(
             target=self.detection_loop,
             daemon=True
         )
-
         self.detection_thread.start()
 
+    def restart_detection(self):
+        with self.lock:
+            self.state = "DETECTING"
+            self.timer_start = 0
+            self.last_boxes = []
+            self.output_frames = []
+            self.gif_data = None
+            self.frame_count = 0
+            self.last_record_time = 0
+            self.running = True
 
     def detection_loop(self):
 
