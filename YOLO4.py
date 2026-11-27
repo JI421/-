@@ -91,19 +91,9 @@ class GestureProcessor(VideoProcessorBase):
             target=self.detection_loop,
             daemon=True
         )
+
         self.detection_thread.start()
-
-    def restart_detection(self):
-        with self.lock:
-            self.state = "DETECTING"
-            self.timer_start = 0
-            self.last_boxes = []
-            self.output_frames = []
-            self.gif_data = None
-            self.frame_count = 0
-            self.last_record_time = 0
-            self.running = True
-
+        
     def detection_loop(self):
 
         while self.running:
