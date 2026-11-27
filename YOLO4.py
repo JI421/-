@@ -17,7 +17,7 @@ st.set_page_config(
     layout="wide"
 )
 st_autorefresh(
-    interval=500,
+    interval=1500,
     key="status_refresh"
 )
 
@@ -125,7 +125,7 @@ class GestureProcessor(VideoProcessorBase):
                     results = model.predict(
                         frame,
                         conf=conf_threshold,
-                        imgsz=256,
+                        imgsz=160,
                         classes=[0],
                         device="cpu",
                         verbose=False
@@ -162,7 +162,7 @@ class GestureProcessor(VideoProcessorBase):
                         self.last_boxes = []
 
 
-            time.sleep(0.2)
+            time.sleep(0.5)
 
 
     def make_gif(self):
@@ -464,11 +464,24 @@ with col1:
     key="gesture-camera",
     video_processor_factory=GestureProcessor,
     media_stream_constraints={
-        "video": True,
+        "video": {
+            "width": {"ideal": 640},
+            "height": {"ideal": 480},
+            "frameRate": {"ideal": 15, "max": 20}
+        },
         "audio": False
     },
+    rtc_configuration={
+        "iceServers": [
+            {
+                "urls": [
+                    "stun:stun.l.google.com:19302"
+                ]
+            }
+        ]
+    },
     async_processing=True
-    )
+)
 
 
 with col2:
