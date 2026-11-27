@@ -477,7 +477,6 @@ with col1:
         "audio": False
     },
     async_processing=True
-)
     )
 
 
