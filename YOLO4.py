@@ -16,7 +16,10 @@ st.set_page_config(
     page_icon="🎥",
     layout="wide"
 )
-
+st_autorefresh(
+    interval=500,
+    key="status_refresh"
+)
 
 if "auto_stop" not in st.session_state:
     st.session_state.auto_stop = False
