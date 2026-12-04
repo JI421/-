@@ -121,10 +121,12 @@ class GestureProcessor(VideoProcessorBase):
 
                     results = model.predict(
                         frame,
-                        conf=conf_threshold,
-                        imgsz=160,
+                        conf=0.3,
+                        imgsz=224,
                         classes=[0],
                         device="cpu",
+                        max_det=5,
+                        augment=False,
                         verbose=False
                     )
 
